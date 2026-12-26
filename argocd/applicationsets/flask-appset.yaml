@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: gitops-flask-appset
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - list:
+        elements:
+          - environment: dev
+          - environment: staging
+          - environment: prod
+
+  template:
+    metadata:
+      name: 'gitops-flask-{{.environment}}'
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/IAM-NNAMDI/gitops-k8s-config.git
+        targetRevision: main
+        path: charts/gitops-flask-app
+
+        helm:
+          releaseName: 'gitops-flask-{{.environment}}'
+          valueFiles:
+            - '../../environments/{{.environment}}.yaml'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'gitops-{{.environment}}'
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
