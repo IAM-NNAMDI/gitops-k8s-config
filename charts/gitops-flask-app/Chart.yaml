@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gitops-flask-app
+description: Production-style Flask application for GitOps continuous delivery
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
