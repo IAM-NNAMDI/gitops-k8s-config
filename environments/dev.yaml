@@ -1,7 +1,11 @@
 replicaCount: 1
 
+image:
+  tag: "sha-1f94a9d5fa8d20c1d12699546bf47e7cac57ea9b"
+
 app:
   environment: development
+  version: "1.0.0"
 
 resources:
   requests:
