@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-flask-staging
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/IAM-NNAMDI/gitops-k8s-config.git
+    targetRevision: main
+    path: charts/gitops-flask-app
+
+    helm:
+      releaseName: gitops-flask-staging
+      valueFiles:
+        - ../../environments/staging.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-staging
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
+
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
