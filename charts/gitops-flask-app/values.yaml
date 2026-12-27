@@ -64,3 +64,9 @@ readinessProbe:
 metrics:
   enabled: true
   path: /metrics
+
+serviceMonitor:
+  enabled: false
+  release: finpay-monitoring
+  interval: 30s
+  scrapeTimeout: 10s
