@@ -17,3 +17,6 @@ resources:
 
 serviceMonitor:
   enabled: true
+
+alerting:
+  enabled: true

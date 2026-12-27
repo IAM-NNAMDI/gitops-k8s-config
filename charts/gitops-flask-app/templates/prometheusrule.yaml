@@ -1,0 +1,72 @@
+{{- if .Values.alerting.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}-alerts
+  labels:
+    release: {{ .Values.serviceMonitor.release | quote }}
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  groups:
+    - name: {{ .Release.Name }}.rules
+      rules:
+        - alert: FlaskApplicationDown
+          expr: |
+            up{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}"} == 0
+            or
+            absent(up{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}"})
+          for: 2m
+          labels:
+            severity: critical
+            environment: {{ .Values.app.environment | quote }}
+          annotations:
+            summary: "Flask application monitoring target unavailable"
+            description: "The application target has been unreachable or absent for two minutes."
+
+        - alert: FlaskHighErrorRate
+          expr: |
+            100 *
+            (
+              sum(rate(flask_http_request_total{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}",status=~"5.."}[5m]))
+              or vector(0)
+            )
+            /
+            (
+              sum(rate(flask_http_request_total{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}"}[5m])) > 0
+            ) > 5
+          for: 2m
+          labels:
+            severity: critical
+            environment: {{ .Values.app.environment | quote }}
+          annotations:
+            summary: "High HTTP server error rate"
+            description: "HTTP 5xx error rate has exceeded 5 percent for two minutes."
+
+        - alert: FlaskHighLatency
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (
+                rate(flask_http_request_duration_seconds_bucket{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}"}[5m])
+              )
+            ) > 0.5
+          for: 2m
+          labels:
+            severity: warning
+            environment: {{ .Values.app.environment | quote }}
+          annotations:
+            summary: "High Flask response latency"
+            description: "P95 response latency has exceeded 500 milliseconds for two minutes."
+
+        - alert: FlaskHighMemoryUsage
+          expr: |
+            process_resident_memory_bytes{namespace="{{ .Release.Namespace }}",service="{{ .Release.Name }}"} > 100 * 1024 * 1024
+          for: 5m
+          labels:
+            severity: warning
+            environment: {{ .Values.app.environment | quote }}
+          annotations:
+            summary: "High Flask process memory usage"
+            description: "Application process memory has exceeded 100 MiB for five minutes."
+{{- end }}
