@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  tag: "sha-1f94a9d5fa8d20c1d12699546bf47e7cac57ea9b"
+  tag: "sha-e794de38441647ce5ccc6819bee128c3d84c959c"
 
 app:
   environment: staging
