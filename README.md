@@ -650,3 +650,13 @@ Detailed architecture diagrams are available below:
 
 [CI/CD Pipeline and Release Engineering](docs/cicd-pipeline.md)
 
+
+## Incident Management and Operational Runbooks
+
+| Document | Purpose |
+|---|---|
+| [INC-001 Root Cause Analysis](docs/incidents/INC-001-insufficient-cpu.md) | Kubernetes CPU scheduling incident |
+| [Kubernetes Troubleshooting](docs/runbooks/kubernetes-troubleshooting.md) | Application and infrastructure diagnostics |
+| [Argo CD Troubleshooting](docs/runbooks/argocd-troubleshooting.md) | GitOps synchronisation and health diagnostics |
+| [Application Rollback](docs/runbooks/application-rollback.md) | Git-based application recovery |
+
