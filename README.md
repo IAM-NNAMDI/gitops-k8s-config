@@ -645,3 +645,8 @@ Detailed architecture diagrams are available below:
 | Monitoring and Alerting | [View Observability Architecture](docs/architecture/observability.md) |
 
 
+
+## CI/CD and Release Engineering Documentation
+
+[CI/CD Pipeline and Release Engineering](docs/cicd-pipeline.md)
+
