@@ -632,3 +632,16 @@ delivery, environment management and observability.
 Practical implementation results and infrastructure
 limitations are documented transparently.
 
+
+## Architecture Documentation
+
+Detailed architecture diagrams are available below:
+
+| Architecture | Documentation |
+|---|---|
+| End-to-End Platform | [View Architecture](docs/architecture/platform.md) |
+| CI/CD Pipeline | [View Pipeline](docs/architecture/cicd-pipeline.md) |
+| Multi-Environment GitOps | [View Environment Architecture](docs/architecture/multi-environment.md) |
+| Monitoring and Alerting | [View Observability Architecture](docs/architecture/observability.md) |
+
+
