@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  tag: "sha-e794de38441647ce5ccc6819bee128c3d84c959c"
+  tag: "sha-0505ed3c21c2f374bae2ec165f360db727637513"
 
 app:
   environment: development
